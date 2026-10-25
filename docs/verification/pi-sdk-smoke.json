@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "verification_contract": "pi-given-load-v1",
+  "sdk_versions": {
+    "@earendil-works/pi-agent-core": "1.2.0",
+    "@earendil-works/pi-ai": "1.2.0",
+    "@earendil-works/pi-coding-agent": "1.2.0",
+    "@earendil-works/pi-tui": "1.2.0"
+  },
+  "platform": "darwin",
+  "model_inference": "none; offline load assertions only",
+  "unhandled_errors": 0,
+  "extension_load_errors": 3,
+  "cases": [
+    {
+      "name": "extension_load",
+      "command": "npm run smoke:pi",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": "No output captured",
+      "assertions": [
+        {
+          "id": "messages_resolved",
+          "expected": "A clean load with --given flags means every message resolved (any failure throws during load)",
+          "observed": "{\"exit_code\":0,\"hasLoadError\":false}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "explicit_types",
+      "command": "npm run smoke:pi",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": "No output captured",
+      "assertions": [
+        {
+          "id": "explicit_load",
+          "expected": "Explicitly typed flags that match the alternation load cleanly",
+          "observed": "{\"exit_code\":0,\"hasLoadError\":false}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "noop",
+      "command": "npm run smoke:pi",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": "No output captured",
+      "assertions": [
+        {
+          "id": "noop_load",
+          "expected": "Loading without --given flags is a clean no-op",
+          "observed": "{\"exit_code\":0,\"hasLoadError\":false}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "odd_count",
+      "command": "npm run smoke:pi",
+      "exit_code": 1,
+      "passed": true,
+      "evidence": "Error: Unknown option: --given\nError: Failed to load extension \"/Users/nebula/src/pi-given/extensions/index.ts\": Failed to load extension: The -p prompt is a user message, so the message before it must be an assistant message. Pass an even number of --given messages (for example --given A --given B -p C).\nHint: Start without extensions using \"pi -ne\".\n",
+      "assertions": [
+        {
+          "id": "odd_rejected",
+          "expected": "An odd number of --given messages fails startup with a clear error",
+          "observed": "{\"exit_code\":1,\"error\":\"even number of --given messages (for example --given A --given B -p C).\"}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "forced_conflict",
+      "command": "npm run smoke:pi",
+      "exit_code": 1,
+      "passed": true,
+      "evidence": "Error: Unknown options: --given, --given-user-message\nError: Failed to load extension \"/Users/nebula/src/pi-given/extensions/index.ts\": Failed to load extension: --given-user-message at position 2 conflicts with the assistant message inferred at that position\nHint: Start without extensions using \"pi -ne\".\n",
+      "assertions": [
+        {
+          "id": "conflict_rejected",
+          "expected": "A forced type that conflicts with the alternation fails startup",
+          "observed": "{\"exit_code\":1,\"error\":\"conflicts with the assistant message inferred at that position\"}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "missing_value",
+      "command": "npm run smoke:pi",
+      "exit_code": 1,
+      "passed": true,
+      "evidence": "Error: Unknown option: --given\nError: Failed to load extension \"/Users/nebula/src/pi-given/extensions/index.ts\": Failed to load extension: --given requires a value\nHint: Start without extensions using \"pi -ne\".\n",
+      "assertions": [
+        {
+          "id": "missing_value_rejected",
+          "expected": "A value-less --given fails startup",
+          "observed": "{\"exit_code\":1}",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "host_shell",
+      "command": "npm run smoke:pi",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": "1.2.0\n",
+      "assertions": [
+        {
+          "id": "native_shell_boundary",
+          "expected": "Native host shell launches locally pinned Pi and returns its exact version",
+          "observed": "{\"exit_code\":0,\"output\":\"1.2.0\",\"expectedVersion\":\"1.2.0\"}",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
