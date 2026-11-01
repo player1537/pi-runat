@@ -75,6 +75,7 @@ Register a `user_bash` handler returning `{ operations: sshOperations }` so `!co
 
 - `spawn("ssh", [target, remoteCommand], ...)` with an args array — no local shell interpolation; the remote command is one argv element.
 - `remoteCommand = path ? "cd <shellQuote(path)> && command" : command`; `shellQuote` single-quotes with `'\''` escaping so paths with spaces/metacharacters survive the remote shell.
+- Every command is prefixed with a unique marker line (`printf '%s\n' 'pi-runat-marker-<uuid>' && ...`). `sshExec` strips everything before the marker from the stream, so login-script noise (MOTDs, dotfile syncs) never reaches tool output or output parsing. If the marker never appears (the shell dies before running the command), the buffered output is flushed as-is on close.
 - Stream both stdout and stderr through `onData`; kill the child on abort (throw `"aborted"`) and on timeout (throw `"timeout:<secs>"`); return `{ exitCode }` mirroring the local ops contract, with `128 + signal` for signal terminations.
 - File transfer: `read`/`edit` use `ssh <target> "cat <path>"` (byte-faithful pipe); `write`/`edit` use `ssh <target> "cat > <path>"` with content on stdin; `mkdir -p` for parent directories; `ls` uses `test -e` / `stat` / `ls -1`; `find` uses remote `fd` when present (auto-installed per D5), else `find`.
 

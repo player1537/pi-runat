@@ -1,25 +1,26 @@
 {
-  "name": "pi-given",
+  "name": "pi-runat",
   "version": "0.1.0",
-  "description": "Provide user and assistant messages to a one-off agent task",
+  "description": "Run a one-off agent task on a remote host over SSH",
   "type": "module",
   "license": "MIT",
   "author": "Tanner Hobson",
   "keywords": [
     "pi-package",
     "pi",
-    "messages",
-    "context",
+    "ssh",
+    "remote",
+    "execution",
     "typescript"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/player1537/pi-given"
+    "url": "https://github.com/player1537/pi-runat"
   },
   "bugs": {
-    "url": "https://github.com/player1537/pi-given/issues"
+    "url": "https://github.com/player1537/pi-runat/issues"
   },
-  "homepage": "https://github.com/player1537/pi-given#readme",
+  "homepage": "https://github.com/player1537/pi-runat#readme",
   "files": [
     "extensions/",
     "lib/",
@@ -30,7 +31,7 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/flags.test.mjs tests/messages.test.mjs tests/extension.test.mjs",
+    "test": "node --test tests/flags.test.mjs tests/messages.test.mjs tests/runat.test.mjs tests/paths.test.mjs tests/ssh.test.mjs tests/grep.test.mjs tests/tools.test.mjs tests/extension.test.mjs",
     "ci": "npm run typecheck && npm test && npm run smoke:pi && npm run pack:check",
     "smoke:pi": "node scripts/pi-sdk-smoke.mjs",
     "pack:check": "npm pack --dry-run"
@@ -39,6 +40,9 @@
     "extensions": [
       "./extensions/index.ts"
     ]
+  },
+  "dependencies": {
+    "typebox": "1.3.27"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "*",
