@@ -1,6 +1,6 @@
 {
   "name": "pi-runat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run a one-off agent task on a remote host over SSH",
   "type": "module",
   "license": "MIT",
